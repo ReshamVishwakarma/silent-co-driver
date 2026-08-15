@@ -51,7 +51,7 @@ export const HeroCar: React.FC<HeroCarProps> = ({ isAccelerating = false }) => {
         }
         transition={
           isAccelerating
-            ? { duration: 2.2, ease: [0.6, 0.05, -0.01, 0.9] }
+            ? { duration: 1.8, ease: [0.6, 0.05, 0.15, 0.9] }
             : { duration: 3.5, repeat: Infinity, ease: 'easeInOut' }
         }
       >
