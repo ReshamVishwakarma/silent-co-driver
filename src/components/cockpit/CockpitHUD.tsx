@@ -27,9 +27,9 @@ export const CockpitHUD: React.FC = () => {
 
       {/* 2. Top Race Telemetry Bar */}
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
+        transition={{ duration: 0.4, delay: 0.05 }}
       >
         <CockpitTelemetry />
       </motion.div>
@@ -38,7 +38,7 @@ export const CockpitHUD: React.FC = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
+        transition={{ duration: 0.4, delay: 0.1 }}
       >
         <SignalIndicator
           radioStatus="ACTIVE"
@@ -52,9 +52,9 @@ export const CockpitHUD: React.FC = () => {
         {/* Central F1 Radio Communication Console */}
         <motion.div
           className="w-full"
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.4, delay: 0.15 }}
         >
           <RadioConsole status={getConsoleStatus()} />
         </motion.div>
@@ -64,7 +64,7 @@ export const CockpitHUD: React.FC = () => {
           className="w-full max-w-2xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
         >
           <AudioWaveform isActive={Boolean(audioMetadata) || isAnalyzing} />
         </motion.div>
@@ -72,9 +72,9 @@ export const CockpitHUD: React.FC = () => {
         {/* Transmission Controls & Mode Toggle */}
         <motion.div
           className="w-full"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.0 }}
+          transition={{ duration: 0.4, delay: 0.25 }}
         >
           <TransmissionControls />
         </motion.div>

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { AnalysisResult, RadioAudioSample } from '../types/analysis';
 import { runFullAnalysis, MOCK_ANALYSIS_RESULT } from '../services/analysisService';
 
@@ -95,26 +95,26 @@ export const RadioProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   const selectedDemoSample = DEMO_SAMPLES.find(s => s.id === selectedDemoId) || DEMO_SAMPLES[0];
 
-  const setAudioData = (blob: Blob, url: string, metadata: AudioMetadata) => {
+  const setAudioData = useCallback((blob: Blob, url: string, metadata: AudioMetadata) => {
     setAudioBlob(blob);
     setAudioUrl(url);
     setAudioMetadata(metadata);
-  };
+  }, []);
 
-  const clearAudioData = () => {
+  const clearAudioData = useCallback(() => {
     if (audioUrl && !audioUrl.startsWith('data:')) {
       URL.revokeObjectURL(audioUrl);
     }
     setAudioBlob(null);
     setAudioUrl(null);
     setAudioMetadata(null);
-  };
+  }, [audioUrl]);
 
-  const setSelectedDemoSampleId = (id: string) => {
+  const setSelectedDemoSampleId = useCallback((id: string) => {
     setSelectedDemoId(id);
-  };
+  }, []);
 
-  const executeAnalysis = async (): Promise<AnalysisResult> => {
+  const executeAnalysis = useCallback(async (): Promise<AnalysisResult> => {
     setIsAnalyzing(true);
     try {
       if (inputMode === 'demo') {
@@ -142,7 +142,7 @@ export const RadioProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     } finally {
       setIsAnalyzing(false);
     }
-  };
+  }, [inputMode, selectedDemoSample, audioBlob, audioMetadata]);
 
   return (
     <RadioContext.Provider
